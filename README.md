@@ -2,6 +2,8 @@
 
 Morse_Coder is an app that translates between plain text and Morse code in 18 languages.
 
+Want to know how the code works? See [HOW_IT_WORKS.md](HOW_IT_WORKS.md).
+
 ## Website
 
 The `web/` folder holds a website version. It runs entirely in the browser, with nothing to install. Open `web/index.html` directly, or serve it:

@@ -1,3 +1,15 @@
+/*
+  Morse Coder styles.
+
+  All colours, fonts and sizes are defined once as variables (--bg, --ink,
+  --accent, ...) in :root below. Dark mode just swaps those variables, so
+  the rest of the file never needs to know which mode is on.
+
+  Sections: colour and font variables, base, masthead, translator card,
+  input/output panes, player, reference chart, footer, phone layout.
+*/
+
+/* ---------- Colour and font variables (light mode) ---------- */
 :root {
   --bg: #f4f1ea;
   --surface: #fffdf8;
@@ -18,6 +30,7 @@
   --radius: 14px;
 }
 
+/* Dark mode: used automatically when the computer or phone is set to dark. */
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #12110f;
@@ -35,6 +48,7 @@
   }
 }
 
+/* ---------- Base ---------- */
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -117,6 +131,7 @@ h1 {
   gap: 0.75rem 1rem;
   margin-bottom: 1rem;
 }
+/* Hidden on screen but still read out by screen readers. */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -125,6 +140,8 @@ h1 {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+/* Language menu: a plain <select> restyled as a pill, with a globe icon on
+   the left and a drawn arrow on the right (::after). */
 .language {
   position: relative;
   display: inline-flex;
@@ -161,6 +178,7 @@ h1 {
 .language select:hover { border-color: var(--muted); }
 .language select option { background: var(--surface); color: var(--ink); }
 
+/* Auto / Text → Morse / Morse → Text switch. The chosen button has aria-checked="true". */
 .segmented {
   display: inline-flex;
   padding: 3px;
@@ -255,6 +273,7 @@ textarea.is-morse, .output.is-morse {
   text-underline-offset: 3px;
   cursor: help;
 }
+/* The letter currently being played (script.js adds and removes "active"). */
 .output .active {
   background: var(--accent-soft);
   color: var(--accent);
@@ -351,6 +370,7 @@ textarea.is-morse, .output.is-morse {
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.15);
   transition: background 0.03s, box-shadow 0.03s;
 }
+/* Lit while a beep is sounding (script.js toggles "on" in time with the audio). */
 .lamp.on {
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft), 0 0 18px 2px var(--accent);
@@ -447,6 +467,8 @@ h3 {
 .key:hover { border-color: var(--muted); }
 .key:active { transform: translateY(1px); }
 .key .k-char { font: 600 1.2rem/1.1 var(--serif); }
+/* The serif font has no Cyrillic, Korean, etc. on many computers, so other
+   scripts use the system font. script.js sets data-script on <html>. */
 :root:not([data-script="latin"]) .key .k-char { font-family: var(--sans); }
 .keys[dir="rtl"] .key { align-items: flex-end; text-align: right; }
 .keys[dir="rtl"] .k-code { direction: ltr; }
@@ -467,7 +489,7 @@ footer {
   color: var(--muted);
 }
 
-/* ---------- Small screens ---------- */
+/* ---------- Small screens (phones): stack the boxes, full-width controls ---------- */
 @media (max-width: 760px) {
   .masthead { padding-top: 2.75rem; }
   .translator { padding: 0.9rem; }
@@ -483,6 +505,7 @@ footer {
   .slider { flex: 1 1 12rem; }
 }
 
+/* Respect the "reduce motion" accessibility setting. */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }

@@ -1,3 +1,13 @@
+"""Tests for morse.py.
+
+Run them with:   python -m unittest -v
+
+Each class groups related checks. A test passes if every assertEqual /
+assertIn / assertRaises inside it holds. If you change the code tables in
+web/languages.js, LanguageTableTests will catch duplicate codes or letters
+that don't translate back to themselves.
+"""
+
 import io
 import unittest
 from contextlib import redirect_stdout, redirect_stderr
@@ -6,6 +16,8 @@ import morse
 
 
 class TextToMorseTests(unittest.TestCase):
+    """Text -> Morse in English."""
+
     def test_letters_and_words(self):
         self.assertEqual(morse.text_to_morse("SOS HELP"), "... --- ... / .... . .-.. .--.")
 
@@ -31,6 +43,8 @@ class TextToMorseTests(unittest.TestCase):
 
 
 class MorseToTextTests(unittest.TestCase):
+    """Morse -> text in English."""
+
     def test_letters_and_words(self):
         self.assertEqual(morse.morse_to_text("... --- ... / .... . .-.. .--."), "SOS HELP")
 
@@ -46,6 +60,8 @@ class MorseToTextTests(unittest.TestCase):
 
 
 class RoundTripTests(unittest.TestCase):
+    """Encoding then decoding should give back the original."""
+
     def test_every_supported_character(self):
         for char in morse.TEXT_TO_MORSE:
             with self.subTest(char=char):
@@ -56,6 +72,8 @@ class RoundTripTests(unittest.TestCase):
 
 
 class AutoDetectTests(unittest.TestCase):
+    """translate() should pick the right direction on its own."""
+
     def test_detects_morse(self):
         self.assertEqual(morse.translate(".... .."), "HI")
 
@@ -64,7 +82,10 @@ class AutoDetectTests(unittest.TestCase):
 
 
 class CliTests(unittest.TestCase):
+    """The command-line tool, run in-process with its output captured."""
+
     def run_cli(self, *argv):
+        """Run morse.main() with these arguments; return (exit code, stdout, stderr)."""
         out, err = io.StringIO(), io.StringIO()
         with redirect_stdout(out), redirect_stderr(err):
             code = morse.main(list(argv))
@@ -87,6 +108,8 @@ class CliTests(unittest.TestCase):
 
 
 class LanguageTableTests(unittest.TestCase):
+    """Sanity checks on every language's code table."""
+
     def test_every_language_has_unique_codes(self):
         for lang in morse.LANGUAGES.values():
             with self.subTest(language=lang.id):
@@ -110,7 +133,10 @@ class LanguageTableTests(unittest.TestCase):
 
 
 class LanguageTranslationTests(unittest.TestCase):
+    """Real words in each language, both directions."""
+
     def check(self, language, text, code, decoded=None):
+        """Assert text encodes to code, and code decodes to `decoded` (or text)."""
         self.assertEqual(morse.text_to_morse(text, language=language), code)
         self.assertEqual(morse.morse_to_text(code, language=language), decoded or text)
 
@@ -173,6 +199,8 @@ class LanguageTranslationTests(unittest.TestCase):
 
 
 class LanguageCliTests(CliTests):
+    """Command-line language options (reuses run_cli from CliTests)."""
+
     def test_language_flag(self):
         self.assertEqual(self.run_cli("-l", "ru", ".-.-")[1], "Я")
         self.assertEqual(self.run_cli("--language=de", ".-.-")[1], "Ä")
