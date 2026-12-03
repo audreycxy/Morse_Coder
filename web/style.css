@@ -92,6 +92,15 @@ h1 {
   text-overflow: clip;
 }
 
+.no-script {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  color: var(--danger);
+  background: var(--surface);
+}
+
 /* ---------- Card ---------- */
 .card {
   background: var(--surface);
@@ -108,6 +117,50 @@ h1 {
   gap: 0.75rem 1rem;
   margin-bottom: 1rem;
 }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.language {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+}
+.language svg {
+  position: absolute;
+  left: 0.8rem;
+  pointer-events: none;
+}
+.language::after {
+  content: "";
+  position: absolute;
+  right: 0.9rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  pointer-events: none;
+}
+.language select {
+  appearance: none;
+  padding: 0.45rem 2.2rem 0.45rem 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.language select:hover { border-color: var(--muted); }
+.language select option { background: var(--surface); color: var(--ink); }
+
 .segmented {
   display: inline-flex;
   padding: 3px;
@@ -394,6 +447,9 @@ h3 {
 .key:hover { border-color: var(--muted); }
 .key:active { transform: translateY(1px); }
 .key .k-char { font: 600 1.2rem/1.1 var(--serif); }
+:root:not([data-script="latin"]) .key .k-char { font-family: var(--sans); }
+.keys[dir="rtl"] .key { align-items: flex-end; text-align: right; }
+.keys[dir="rtl"] .k-code { direction: ltr; }
 .key .k-code {
   font: 0.85rem var(--mono);
   letter-spacing: 0.08em;
@@ -416,6 +472,9 @@ footer {
   .masthead { padding-top: 2.75rem; }
   .translator { padding: 0.9rem; }
   .panes { grid-template-columns: 1fr; }
+  .language, .language select { width: 100%; }
+  .segmented { width: 100%; }
+  .segmented button { flex: 1; padding-inline: 0.5rem; }
   .swap { justify-self: center; transform: rotate(90deg); }
   .swap:hover { transform: rotate(270deg); }
   textarea, .output { min-height: 7rem; font-size: 1.1rem; }
